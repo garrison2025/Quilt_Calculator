@@ -25,8 +25,8 @@ jobs:
       - name: Install pinned project and isolated lab dependencies
         run: |
           npm ci --no-audit --no-fund
-          npm install --no-save --package-lock=false lighthouse@12 playwright
-          npx playwright install --with-deps chromium
+          bash scripts/install-qa-tools.sh lighthouse@12 playwright
+          "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Build exact main-branch PRODUCTION SEO snapshot (offline)
         env:
           CF_PAGES: '1'
@@ -45,7 +45,7 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:4321/quilt-backing-calculator/ >/dev/null
-          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          export CHROME_PATH="$(node -e "console.log(require(process.env.RUNNER_TEMP+'/quilt-qa/node_modules/playwright').chromium.executablePath())")"
           # Audit every indexable URL, not just three representative calculators.
           routes=(
             /
@@ -66,7 +66,7 @@ jobs:
             slug="${slug#-}"
             slug="${slug%-}"
             if [ -z "$slug" ]; then slug=home; fi
-            npx lighthouse "http://127.0.0.1:4321$route" \
+            "$RUNNER_TEMP/quilt-qa/node_modules/.bin/lighthouse" "http://127.0.0.1:4321$route" \
               --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
               --only-categories=performance,seo \
               --form-factor=mobile \

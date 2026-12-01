@@ -26,9 +26,9 @@ jobs:
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
       - name: Install isolated public QA browser
-        run: npm install --no-save --package-lock=false playwright
+        run: bash scripts/install-qa-tools.sh playwright
       - name: Install headless Chromium
-        run: npx playwright install --with-deps chromium
+        run: "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Wait for exact Cloudflare commit and verify real public interactions
         run: node scripts/live-preview-smoke.mjs
         env:

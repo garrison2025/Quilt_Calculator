@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const bots=['Googlebot','bingbot','OAI-SearchBot','Claude-SearchBot','PerplexityBot','ChatGPT-User','Claude-User','Perplexity-User'];
-const paths=['/','/calculators/','/quilt-backing-calculator/','/quilt-binding-calculator/','/quilt-border-calculator/','/fabric-yardage-calculator/','quilt-fabric-calculator/','/fabric-yards-to-inches/','/quilt-batting-calculator/','/quilt-sashing-calculator/','/about/','/privacy/'].map(p=>p.startsWith('/')?p:'/'+p);
+const paths=['/','/calculators/','/quilt-backing-calculator/','/quilt-binding-calculator/','/quilt-border-calculator/','/fabric-yardage-calculator/','/quilt-fabric-calculator/','/fabric-yards-to-inches/','/quilt-batting-calculator/','/quilt-sashing-calculator/','/about/','/privacy/'];
 const origin='https://quiltcutplanner.com';
 // ASCII route subset of REP: merge equally specific groups, longest matching
 // rule wins, Allow wins ties. Specific product tokens override wildcard.
