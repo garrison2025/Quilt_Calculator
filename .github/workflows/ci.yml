@@ -82,6 +82,8 @@ jobs:
         run: |
           npm run build
           node scripts/check-build.mjs
+      - name: Validate search and AI crawler policy regression tests
+        run: node scripts/check-crawler-access.mjs --self-test
       - name: Verify generated canonical and index policy for every approved route
         run: |
           node --input-type=module <<'NODE'
@@ -155,3 +157,5 @@ jobs:
           NODE
       - name: Verify owner domain and Pages mirror robots, canonicals, sitemap
         run: node scripts/check-live-hosts.mjs --production=https://quiltcutplanner.com
+      - name: Verify live search and AI crawler access and citation HTML
+        run: node scripts/check-crawler-access.mjs --production
