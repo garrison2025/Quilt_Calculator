@@ -27,13 +27,14 @@ jobs:
       - name: Verify future dual-host indexing guard semantics offline
         run: node scripts/check-live-hosts.mjs --self-test
       - name: Install isolated browser smoke-test dependency
-        run: npm install --no-save --package-lock=false playwright axe-core
+        run: bash scripts/install-qa-tools.sh playwright axe-core
       # GitHub ubuntu-latest normally ships standard browser system libraries.
       # Avoid a full apt mirror update/install on EVERY PR: it can stall CI for
       # minutes before any real browser interaction is exercised. Browser
       # launch itself is still required, and missing native libs fail the QA.
       - name: Install isolated Chromium browser
-        run: npx playwright install chromium
+        run: |
+          "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install chromium
       - name: Ensure PDF text/render inspection tools are available
         run: |
           if ! command -v pdftotext >/dev/null 2>&1 || ! command -v pdfinfo >/dev/null 2>&1 || ! command -v pdftoppm >/dev/null 2>&1; then
@@ -47,7 +48,8 @@ jobs:
       # ubuntu-latest, unlike Chromium. Install its dependencies explicitly;
       # the mobile smoke MUST launch real WebKit or fail CI.
       - name: Install WebKit and its required native system libraries
-        run: npx playwright install --with-deps webkit
+        run: |
+          "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install --with-deps webkit
       - name: Exercise touch and pan in simulated iPhone WebKit and Android Chrome
         timeout-minutes: 5
         run: node scripts/mobile-touch-smoke.mjs
@@ -82,6 +84,8 @@ jobs:
         run: |
           npm run build
           node scripts/check-build.mjs
+      - name: Validate search and AI crawler policy regression tests
+        run: node scripts/check-crawler-access.mjs --self-test
       - name: Verify generated canonical and index policy for every approved route
         run: |
           node --input-type=module <<'NODE'
@@ -155,3 +159,5 @@ jobs:
           NODE
       - name: Verify owner domain and Pages mirror robots, canonicals, sitemap
         run: node scripts/check-live-hosts.mjs --production=https://quiltcutplanner.com
+      - name: Verify live search and AI crawler access and citation HTML
+        run: node scripts/check-crawler-access.mjs --production

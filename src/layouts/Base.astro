@@ -53,7 +53,7 @@ const publisherId=candidate+'/#publisher';
 {auditCommit&&<meta name="quilt-build-commit" content={auditCommit}/>}
 <meta name="robots" content={approved?'index,follow,max-image-preview:large':'noindex,follow'}/>
 <meta name="theme-color" content="#f8f6f1"/>
-{canonical&&<link rel="canonical" href={canonical}/>}
+{canonical&&<><link rel="canonical" href={canonical}/><meta property="og:url" content={canonical}/></>}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <title>{pageTitle}</title>
 <meta property="og:title" content={pageTitle}/><meta property="og:description" content={pageDescription}/><meta property="og:type" content="website"/><meta property="og:site_name" content="Quilt Cut Planner"/>
@@ -64,6 +64,7 @@ const publisherId=candidate+'/#publisher';
 <meta property="og:image:alt" content={socialAlt}/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content={socialImage}/>
+<meta name="twitter:image:alt" content={socialAlt}/>
 </>}
 {!noIndex && (route || home) && <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:(route?.h1||'Quilt Cut Planner').replace(/\.$/,''),description:pageDescription,applicationCategory:'UtilitiesApplication',operatingSystem:'Any modern browser',inLanguage:'en-US',isAccessibleForFree:true,offers:{'@type':'Offer',price:0,priceCurrency:'USD'},image:socialImage,author:{'@id':publisherId},...(canonical?{'@id':canonical+'#app',url:canonical,dateModified:documentationDate}:{})})}/>}
 {approved && home && <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Quilt Cut Planner',alternateName:'quiltcutplanner.com',url:candidate+'/','@id':candidate+'/#website',publisher:{'@id':candidate+'/#publisher'}})}/>}
