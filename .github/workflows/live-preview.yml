@@ -28,7 +28,8 @@ jobs:
       - name: Install isolated public QA browser
         run: bash scripts/install-qa-tools.sh playwright
       - name: Install headless Chromium
-        run: "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install --with-deps chromium
+        run: |
+          "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Wait for exact Cloudflare commit and verify real public interactions
         run: node scripts/live-preview-smoke.mjs
         env:

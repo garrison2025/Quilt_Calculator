@@ -33,7 +33,8 @@ jobs:
       # minutes before any real browser interaction is exercised. Browser
       # launch itself is still required, and missing native libs fail the QA.
       - name: Install isolated Chromium browser
-        run: "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install chromium
+        run: |
+          "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install chromium
       - name: Ensure PDF text/render inspection tools are available
         run: |
           if ! command -v pdftotext >/dev/null 2>&1 || ! command -v pdfinfo >/dev/null 2>&1 || ! command -v pdftoppm >/dev/null 2>&1; then
@@ -47,7 +48,8 @@ jobs:
       # ubuntu-latest, unlike Chromium. Install its dependencies explicitly;
       # the mobile smoke MUST launch real WebKit or fail CI.
       - name: Install WebKit and its required native system libraries
-        run: "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install --with-deps webkit
+        run: |
+          "$RUNNER_TEMP/quilt-qa/node_modules/.bin/playwright" install --with-deps webkit
       - name: Exercise touch and pan in simulated iPhone WebKit and Android Chrome
         timeout-minutes: 5
         run: node scripts/mobile-touch-smoke.mjs
